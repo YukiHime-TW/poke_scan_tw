@@ -785,7 +785,7 @@
         "reg": "D",
         "elem": "草",
         "hp": 330,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "轟擂金剛猩V",
         "dex": "812",
         "attacks": [
@@ -1819,7 +1819,7 @@
         "reg": "D",
         "elem": "火",
         "hp": 320,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "閃焰王牌V",
         "dex": "815",
         "attacks": [
@@ -2224,7 +2224,7 @@
         "reg": "D",
         "elem": "水",
         "hp": 320,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "拉普拉斯V",
         "dex": "131",
         "attacks": [
@@ -2739,7 +2739,7 @@
         "reg": "D",
         "elem": "水",
         "hp": 320,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "千面避役V",
         "dex": "818",
         "attacks": [
@@ -3654,7 +3654,7 @@
         "reg": "D",
         "elem": "惡",
         "hp": 310,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "烏賊王V",
         "dex": "687",
         "attacks": [
@@ -3917,7 +3917,7 @@
         "reg": "D",
         "elem": "無色",
         "hp": 340,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "卡比獸V",
         "dex": "143",
         "attacks": [
@@ -5148,70 +5148,80 @@
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "stage": "V進化"
       },
       "173/153": {
         "name": "閃焰王牌VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "stage": "V進化"
       },
       "174/153": {
         "name": "拉普拉斯VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "stage": "V進化"
       },
       "175/153": {
         "name": "千面避役VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "stage": "V進化"
       },
       "176/153": {
         "name": "烏賊王VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "stage": "V進化"
       },
       "177/153": {
         "name": "卡比獸VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "stage": "V進化"
       },
       "178/153": {
         "name": "吶喊隊手下",
         "rarity": "HR",
         "type": "訓練家|支援者",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "effect": "選擇1個對手的場上寶可夢身上附加的能量，放回對手的手牌。"
       },
       "179/153": {
         "name": "索妮亞",
         "rarity": "HR",
         "type": "訓練家|支援者",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "effect": "從自己的牌庫選擇最多2張【基礎】寶可夢卡，或者最多2張基本能量卡，在給對手看過後加入手牌。並且重洗牌庫。"
       },
       "180/153": {
         "name": "老大的指令 坂木",
         "rarity": "HR",
         "type": "訓練家|支援者",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "effect": "選擇1隻對手的備戰寶可夢，與戰鬥寶可夢互換。"
       },
       "181/153": {
         "name": "瑪俐",
         "rarity": "HR",
         "type": "訓練家|支援者",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "effect": "雙方玩家各將自己的手牌全部翻回反面並重洗，放回牌庫下方。然後，從牌庫抽卡，自己抽出5張，對手抽出4張。"
       },
       "182/153": {
         "name": "雪絨蛾",
@@ -5225,35 +5235,40 @@
         "rarity": "UR",
         "type": "訓練家|物品",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "effect": "選擇自己的1隻寶可夢（「寶可夢【V】・【GX】」除外），放回手牌。（寶可夢以外的卡全部丟棄。）"
       },
       "184/153": {
         "name": "先機球",
         "rarity": "UR",
         "type": "訓練家|物品",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "effect": "這張卡必須將自己的1張手牌丟棄才可使用。 從自己的牌庫選擇1張【基礎】寶可夢卡，在給對手看過後加入手牌。並且重洗牌庫。"
       },
       "185/153": {
         "name": "大護符",
         "rarity": "UR",
         "type": "訓練家|道具",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "effect": "附有這張卡的寶可夢的最大HP增加「30」。"
       },
       "186/153": {
         "name": "氣球",
         "rarity": "UR",
         "type": "訓練家|道具",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "effect": "附有這張卡的寶可夢，【撤退】所需的能量減少2個。"
       },
       "187/153": {
         "name": "雙子能量",
         "rarity": "UR",
         "type": "特殊能量",
         "image": "",
-        "reg": "D"
+        "reg": "D",
+        "effect": "只要這張卡附於寶可夢身上，視為提供2個【無】能量。 若附於「寶可夢【V】・【GX】」身上，則視為提供1個【無】能量。"
       }
     }
   }

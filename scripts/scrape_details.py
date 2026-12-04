@@ -6,7 +6,7 @@ webp / 空字串）跳過，列進 detail_misses.txt。
 
 新增欄位（有才寫）：
   hp            int
-  stage         基礎 / 1階進化 / 2階進化
+  stage         基礎 / 1階進化 / 2階進化 / V進化
   evolvesFrom   進化前的名稱
   dex           圖鑑編號（字串，可能含 "、"）
   category      分類（例：獨角寶可夢）
@@ -139,6 +139,19 @@ def parse(html):
         if esc:
             out["retreat"] = len(esc.select("img"))
 
+    # 進化階級優先採 h1.pageHeader > span.evolveMarker（基礎 / 1階進化 / 2階進化）。
+    # 官方頁底部的 ul.evolutionStep 進化樹對部分卡（如帶主人前綴 <火箭隊的>…、地區形態等）
+    # 會壞掉並一律落在 first，導致誤判為「基礎」。
+    # VMAX / VSTAR 的 evolveMarker 為「其他」，改標「V進化」；其餘再退回 ul.evolutionStep。
+    h1 = soup.select_one("h1.pageHeader")
+    em = h1.select_one("span.evolveMarker") if h1 else None
+    em_text = _txt(em)
+    h1_text = _txt(h1)
+    if em_text in ("基礎", "1階進化", "2階進化"):
+        out["stage"] = em_text
+    elif em_text == "其他" and ("VMAX" in h1_text or "VSTAR" in h1_text):
+        out["stage"] = "V進化"
+
     extra = soup.select_one("section.extraInformationColumn")
     if extra:
         # evolutionStep 是巢狀 ul，class first/second/third 就是階級
@@ -147,16 +160,17 @@ def parse(html):
             par = active.find_parent("ul", class_="evolutionStep")
             stage_map = {"first": "基礎", "second": "1階進化",
                          "third": "2階進化"}
-            for c in (par.get("class") or []) if par else []:
-                if c in stage_map:
-                    out["stage"] = stage_map[c]
+            if "stage" not in out:
+                for c in (par.get("class") or []) if par else []:
+                    if c in stage_map:
+                        out["stage"] = stage_map[c]
             if out.get("stage") and out["stage"] != "基礎" and par:
                 wrap_li = par.find_parent("li")
                 gp = (wrap_li.find_parent("ul", class_="evolutionStep")
                       if wrap_li else None)
                 if gp:
                     for li in gp.find_all("li", class_="step", recursive=False):
-                        t = _txt(li)
+                        t = re.sub(r"[<>]", "", _txt(li)).strip()
                         if t:
                             out["evolvesFrom"] = t
                             break
@@ -191,6 +205,56 @@ def fetch(card_id, cache):
             time.sleep(1.2 * (i + 1))
     cache[key] = result
     return result
+
+
+def backfill_same_name_effects():
+    """無官方 id（如 SR/HR/UR 異圖或特典卡）的訓練家／特殊能量卡會被跳過，
+    這裡以同卡名的既有效果內文補齊（優先同系列，次之取最新發售系列）。"""
+    files = sorted(f for f in os.listdir(SETS_DIR) if f.endswith(".json"))
+    sets_data = {}
+    same_set = {}   # (set_code, name) -> effect
+    by_name = {}    # name -> (releaseDate, effect)
+    for fn in files:
+        path = os.path.join(SETS_DIR, fn)
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        sets_data[fn] = (path, data)
+        for set_code, sd in data.items():
+            date = sd.get("releaseDate", "") or ""
+            for card in (sd.get("cards") or {}).values():
+                t = card.get("type", "") or ""
+                if not (t.startswith("訓練家") or t == "特殊能量"):
+                    continue
+                eff = (card.get("effect") or "").strip()
+                name = (card.get("name") or "").strip()
+                if eff and name:
+                    same_set.setdefault((set_code, name), eff)
+                    prev = by_name.get(name)
+                    if not prev or date >= prev[0]:
+                        by_name[name] = (date, eff)
+
+    filled = 0
+    for fn, (path, data) in sets_data.items():
+        modified = False
+        for set_code, sd in data.items():
+            for card in (sd.get("cards") or {}).values():
+                t = card.get("type", "") or ""
+                if not (t.startswith("訓練家") or t == "特殊能量"):
+                    continue
+                if (card.get("effect") or "").strip():
+                    continue
+                name = (card.get("name") or "").strip()
+                eff = same_set.get((set_code, name)) or (by_name[name][1] if name in by_name else "")
+                if eff:
+                    card["effect"] = eff
+                    modified = True
+                    filled += 1
+        if modified:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+    if filled:
+        print(f"📝 同名訓練家／特殊能量效果補齊：{filled} 張")
 
 
 def main():
@@ -239,6 +303,7 @@ def main():
                 json.dump(data, f, ensure_ascii=False, indent=2)
             print(f"   ✅ {filename}")
 
+    backfill_same_name_effects()
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False)
     with open(MISS_FILE, "w", encoding="utf-8") as f:

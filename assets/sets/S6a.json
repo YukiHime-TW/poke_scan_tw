@@ -77,7 +77,7 @@
         "reg": "E",
         "elem": "草",
         "hp": 310,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "葉伊布V",
         "dex": "470",
         "attacks": [
@@ -808,7 +808,7 @@
         "reg": "E",
         "elem": "水",
         "hp": 310,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "冰伊布V",
         "dex": "471",
         "abilities": [
@@ -1265,7 +1265,7 @@
         "reg": "E",
         "elem": "超",
         "hp": 130,
-        "stage": "1階進化",
+        "stage": "2階進化",
         "evolvesFrom": "花葉蒂",
         "dex": "671",
         "category": "花園寶可夢",
@@ -1330,7 +1330,7 @@
         "reg": "E",
         "elem": "超",
         "hp": 310,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "仙子伊布V",
         "dex": "700",
         "attacks": [
@@ -1579,7 +1579,7 @@
         "reg": "E",
         "elem": "惡",
         "hp": 310,
-        "stage": "1階進化",
+        "stage": "V進化",
         "evolvesFrom": "月亮伊布V",
         "dex": "197",
         "abilities": [
@@ -2159,84 +2159,96 @@
         "rarity": "SR",
         "type": "訓練家|支援者",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "effect": "查看自己的牌庫上方7張卡。從其中選擇任意數量的能量卡，在給對手看過後加入手牌。將剩餘卡放回牌庫並重洗。"
       },
       "087/069": {
         "name": "香氛姐姐",
         "rarity": "SR",
         "type": "訓練家|支援者",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "effect": "從自己的牌庫抽出2張卡。然後，將自己的戰鬥寶可夢的特殊狀態全部恢復。"
       },
       "088/069": {
         "name": "葉伊布VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "stage": "V進化"
       },
       "089/069": {
         "name": "葉伊布VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "stage": "V進化"
       },
       "090/069": {
         "name": "冰伊布VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "stage": "V進化"
       },
       "091/069": {
         "name": "冰伊布VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "stage": "V進化"
       },
       "092/069": {
         "name": "仙子伊布VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "stage": "V進化"
       },
       "093/069": {
         "name": "仙子伊布VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "stage": "V進化"
       },
       "094/069": {
         "name": "月亮伊布VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "stage": "V進化"
       },
       "095/069": {
         "name": "月亮伊布VMAX",
         "rarity": "HR",
         "type": "寶可夢",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "stage": "V進化"
       },
       "096/069": {
         "name": "瑪瓜",
         "rarity": "HR",
         "type": "訓練家|支援者",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "effect": "查看自己的牌庫上方7張卡。從其中選擇任意數量的能量卡，在給對手看過後加入手牌。將剩餘卡放回牌庫並重洗。"
       },
       "097/069": {
         "name": "香氛姐姐",
         "rarity": "HR",
         "type": "訓練家|支援者",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "effect": "從自己的牌庫抽出2張卡。然後，將自己的戰鬥寶可夢的特殊狀態全部恢復。"
       },
       "098/069": {
         "name": "千面避役",
@@ -2250,7 +2262,8 @@
         "rarity": "UR",
         "type": "訓練家|物品",
         "image": "",
-        "reg": "E"
+        "reg": "E",
+        "effect": "若使用了這張卡，則自己的回合結束。 從自己的牌庫選擇1張自己的1隻場上寶可夢進化而來的卡，放置於那隻寶可夢身上完成進化。並且重洗牌庫。（對自己的最初回合與剛使出的寶可夢也可使用。）"
       },
       "100/069": {
         "name": "草路競技場",
