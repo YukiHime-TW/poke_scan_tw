@@ -33,6 +33,15 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Flutter 桌面端自動產生的外掛註冊檔（每次 flutter pub get 都會重產）
+linux/flutter/generated_plugin_registrant.cc
+linux/flutter/generated_plugin_registrant.h
+linux/flutter/generated_plugins.cmake
+macos/Flutter/GeneratedPluginRegistrant.swift
+windows/flutter/generated_plugin_registrant.cc
+windows/flutter/generated_plugin_registrant.h
+windows/flutter/generated_plugins.cmake
+
 # Symbolication related
 app.*.symbols
 
