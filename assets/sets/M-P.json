@@ -894,29 +894,89 @@
         "name": "氣球",
         "rarity": "PROMO",
         "type": "訓練家|道具",
-        "image": "X",
-        "reg": "I"
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020083.png",
+        "reg": "I",
+        "effect": "附有這張卡的寶可夢，【撤退】所需的能量減少2個。",
+        "illustrator": "Studio Bora Inc."
       },
       "039/M-P": {
         "name": "萊希拉姆ex",
         "rarity": "PROMO",
         "type": "寶可夢",
-        "image": "X",
-        "reg": "I"
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020084.png",
+        "reg": "I",
+        "elem": "火",
+        "hp": 230,
+        "stage": "基礎",
+        "dex": "643",
+        "attacks": [
+          {
+            "name": "劈開",
+            "cost": [
+              "無色",
+              "無色"
+            ],
+            "damage": "50",
+            "text": ""
+          },
+          {
+            "name": "火爆發",
+            "cost": [
+              "火",
+              "火",
+              "無色"
+            ],
+            "damage": "130+",
+            "text": "增加對手已經獲得的獎賞卡的張數×50點傷害。選擇1個這隻寶可夢身上附加的能量，將其丟棄。"
+          }
+        ],
+        "weakness": "水×2",
+        "retreat": 2,
+        "illustrator": "5ban Graphics"
       },
       "040/M-P": {
         "name": "滿充的體貼",
         "rarity": "PROMO",
         "type": "訓練家|支援者",
-        "image": "X",
-        "reg": "I"
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020085.png",
+        "reg": "I",
+        "effect": "將自己的1隻「超級進化寶可夢【ex】」的HP全部恢復。然後，將恢復的寶可夢身上附加的能量卡全部放回手牌。",
+        "illustrator": "Iori Suzuki"
       },
       "041/M-P": {
         "name": "捷克羅姆ex",
         "rarity": "PROMO",
         "type": "寶可夢",
-        "image": "X",
-        "reg": "I"
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020086.png",
+        "reg": "I",
+        "elem": "雷",
+        "hp": 230,
+        "stage": "基礎",
+        "dex": "644",
+        "attacks": [
+          {
+            "name": "劈開",
+            "cost": [
+              "無色",
+              "無色"
+            ],
+            "damage": "50",
+            "text": ""
+          },
+          {
+            "name": "電爆發",
+            "cost": [
+              "雷",
+              "雷",
+              "無色"
+            ],
+            "damage": "130+",
+            "text": "增加對手已經獲得的獎賞卡的張數×50點傷害。這隻寶可夢也受到30點傷害。"
+          }
+        ],
+        "weakness": "鬥×2",
+        "retreat": 2,
+        "illustrator": "takuyoa"
       },
       "042/M-P": {
         "name": "火恐龍",
@@ -1079,15 +1139,19 @@
         "name": "超級信號",
         "rarity": "PROMO",
         "type": "訓練家|物品",
-        "image": "X",
-        "reg": "I"
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020091.png",
+        "reg": "I",
+        "effect": "從自己的牌庫選擇1張「超級進化寶可夢【ex】」，在給對手看過後加入手牌。並且重洗牌庫。",
+        "illustrator": "inose yukie"
       },
       "050/M-P": {
         "name": "莉莉艾的決意",
         "rarity": "PROMO",
         "type": "訓練家|支援者",
-        "image": "X",
-        "reg": "I"
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020092.png",
+        "reg": "I",
+        "effect": "將自己的手牌全部放回牌庫並重洗。然後，從牌庫抽出6張卡。若自己剩餘獎賞卡的張數為6張，則改為抽出8張卡。",
+        "illustrator": "Atsushi Furusawa"
       },
       "051/M-P": {
         "name": "菊草葉",
@@ -2008,15 +2072,19 @@
         "name": "道具拆除器",
         "rarity": "PROMO",
         "type": "訓練家|物品",
-        "image": "X",
-        "reg": "I"
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020087.png",
+        "reg": "I",
+        "effect": "選擇最多2張雙方的場上寶可夢身上附加的「寶可夢道具」卡，將其丟棄。",
+        "illustrator": "Studio Bora Inc."
       },
       "084/M-P": {
         "name": "小光",
         "rarity": "PROMO",
         "type": "訓練家|支援者",
-        "image": "X",
-        "reg": "I"
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020088.png",
+        "reg": "I",
+        "effect": "從自己的牌庫選擇「【基礎】寶可夢」卡「【1階進化】寶可夢」卡「【2階進化】寶可夢」卡各1張，在給對手看過後加入手牌。並且重洗牌庫。",
+        "illustrator": "Yuu Nishida"
       },
       "085/M-P": {
         "name": "火狐狸",
@@ -2648,8 +2716,10 @@
         "name": "寶可平板",
         "rarity": "PROMO",
         "type": "訓練家|物品",
-        "image": "X",
-        "reg": "J"
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020090.png",
+        "reg": "J",
+        "effect": "從自己的牌庫選擇1張寶可夢卡（「擁有規則的寶可夢」除外），在給對手看過後加入手牌。並且重洗牌庫。",
+        "illustrator": "Studio Bora Inc."
       },
       "129/M-P": {
         "name": "強顎雞母蟲",
@@ -4871,37 +4941,733 @@
       "219/M-P": {
         "name": "謝米",
         "rarity": "PROMO",
-        "image": "X",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020106.png",
         "reg": "I",
-        "type": "寶可夢"
+        "elem": "草",
+        "hp": 80,
+        "stage": "基礎",
+        "dex": "492",
+        "category": "感謝寶可夢",
+        "abilities": [
+          {
+            "name": "花之帷幔",
+            "text": "只要這隻寶可夢在場上，自己的所有備戰寶可夢（「擁有規則的寶可夢」除外）不會受到對手的招式的傷害。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "踢飛",
+            "cost": [
+              "無色",
+              "無色"
+            ],
+            "damage": "30",
+            "text": ""
+          }
+        ],
+        "weakness": "火×2",
+        "retreat": 1,
+        "illustrator": "tono"
+      },
+      "220/M-P": {
+        "name": "火焰鳥",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020110.png",
+        "reg": "J",
+        "elem": "火",
+        "hp": 120,
+        "stage": "基礎",
+        "dex": "146",
+        "category": "火焰寶可夢",
+        "abilities": [
+          {
+            "name": "燃燒羽擊",
+            "text": "若自己的場上有「急凍鳥」「閃電鳥」，則在自己的回合時可使用1次。從自己的手牌選擇1張「基本【火】能量」卡，附於這隻寶可夢身上。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "火焰旋渦",
+            "cost": [
+              "火",
+              "火",
+              "無色"
+            ],
+            "damage": "130",
+            "text": "選擇2個這隻寶可夢身上附加的能量，將其丟棄。"
+          }
+        ],
+        "weakness": "水×2",
+        "retreat": 1,
+        "illustrator": "Krgc"
+      },
+      "221/M-P": {
+        "name": "急凍鳥",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020111.png",
+        "reg": "J",
+        "elem": "水",
+        "hp": 120,
+        "stage": "基礎",
+        "dex": "144",
+        "category": "冰凍寶可夢",
+        "abilities": [
+          {
+            "name": "嚴寒羽擊",
+            "text": "若自己的場上有「火焰鳥」「閃電鳥」，則在自己的回合時可使用1次。從自己的手牌選擇1張「基本【水】能量」卡，附於這隻寶可夢身上。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "冰雹",
+            "cost": [
+              "水",
+              "水",
+              "無色"
+            ],
+            "damage": "",
+            "text": "對手的所有寶可夢各受到30點傷害。[在備戰區不計算弱點・抵抗力。]"
+          }
+        ],
+        "weakness": "鋼×2",
+        "retreat": 1,
+        "illustrator": "Taira Akitsu"
+      },
+      "222/M-P": {
+        "name": "閃電鳥",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020112.png",
+        "reg": "J",
+        "elem": "雷",
+        "hp": 120,
+        "stage": "基礎",
+        "dex": "145",
+        "category": "電擊寶可夢",
+        "abilities": [
+          {
+            "name": "濺射羽擊",
+            "text": "若自己的場上有「火焰鳥」「急凍鳥」，則在自己的回合時可使用1次。從自己的手牌選擇1張「基本【雷】能量」卡，附於這隻寶可夢身上。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "雷轟",
+            "cost": [
+              "雷",
+              "雷",
+              "雷",
+              "無色"
+            ],
+            "damage": "210",
+            "text": "這隻寶可夢也受到60點傷害。"
+          }
+        ],
+        "weakness": "鬥×2",
+        "retreat": 1,
+        "illustrator": "SIE NANAHARA"
       },
       "223/M-P": {
         "name": "猛攻手鐲",
         "rarity": "PROMO",
-        "image": "X",
+        "type": "訓練家|道具",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020100.png",
         "reg": "I",
-        "type": "訓練家|道具"
+        "effect": "附有這張卡的寶可夢（「擁有規則的寶可夢」除外）使用的招式，對對手的戰鬥場的「寶可夢【ex】」造成的傷害「+30」點。",
+        "illustrator": "Toyste Beach"
       },
       "224/M-P": {
         "name": "花舞鳥ex",
         "rarity": "PROMO",
-        "image": "X",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020101.png",
         "reg": "I",
-        "type": "寶可夢"
+        "elem": "火",
+        "hp": 190,
+        "stage": "基礎",
+        "dex": "741",
+        "abilities": [
+          {
+            "name": "激動渦輪",
+            "text": "若自己的場上有【火】屬性的「超級進化寶可夢【ex】」，則在自己的回合時，可不限次數使用。從自己的手牌選擇1張「基本【火】能量」卡，附於備戰區的【火】寶可夢身上。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "火焰之翼",
+            "cost": [
+              "火",
+              "火",
+              "無色"
+            ],
+            "damage": "110",
+            "text": ""
+          }
+        ],
+        "weakness": "水×2",
+        "retreat": 1,
+        "illustrator": "akagi"
       },
       "225/M-P": {
         "name": "老大的指令 烏羽",
         "rarity": "PROMO",
-        "image": "X",
-        "reg": "J",
-        "type": "訓練家|支援者"
+        "type": "訓練家|支援者",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020102.png",
+        "reg": "I",
+        "effect": "選擇1隻對手的備戰寶可夢，與戰鬥寶可夢互換。",
+        "illustrator": "akagi"
       },
       "226/M-P": {
         "name": "喵喵ex",
         "rarity": "PROMO",
-        "image": "X",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020103.png",
         "reg": "J",
-        "type": "寶可夢"
+        "elem": "無色",
+        "hp": 170,
+        "stage": "基礎",
+        "dex": "52",
+        "abilities": [
+          {
+            "name": "殺手鐧捕捉",
+            "text": "在自己的回合，從手牌將這張卡放置於備戰區時，可使用1次。從自己的牌庫選擇1張支援者卡，在給對手看過後加入手牌。並且重洗牌庫。在這個回合，若已經使出了名稱中有「殺手鐧」的特性，則這個特性無法使用。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "夾尾巴逃跑",
+            "cost": [
+              "無色",
+              "無色",
+              "無色"
+            ],
+            "damage": "60",
+            "text": "將這隻寶可夢與附加的卡，全部放回手牌。"
+          }
+        ],
+        "weakness": "鬥×2",
+        "retreat": 1,
+        "illustrator": "5ban Graphics"
+      },
+      "227/M-P": {
+        "name": "泥偶小人",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020121.png",
+        "reg": "J",
+        "elem": "超",
+        "hp": 90,
+        "stage": "基礎",
+        "dex": "622",
+        "category": "魔像寶可夢",
+        "attacks": [
+          {
+            "name": "打擊",
+            "cost": [
+              "超",
+              "超"
+            ],
+            "damage": "50",
+            "text": ""
+          }
+        ],
+        "weakness": "惡×2",
+        "resistance": "鬥-30",
+        "retreat": 3,
+        "illustrator": "Satoshi Ito"
+      },
+      "228/M-P": {
+        "name": "鐵掌力士",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020122.png",
+        "reg": "I",
+        "elem": "鬥",
+        "hp": 150,
+        "stage": "1階進化",
+        "evolvesFrom": "幕下力士",
+        "dex": "297",
+        "category": "猛推寶可夢",
+        "abilities": [
+          {
+            "name": "大力捕捉器",
+            "text": "在自己的回合，從手牌使出這張卡並完成進化時，可使用1次。選擇1隻對手的備戰寶可夢，與戰鬥寶可夢互換。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "狂野壓制",
+            "cost": [
+              "鬥",
+              "鬥",
+              "鬥"
+            ],
+            "damage": "210",
+            "text": "這隻寶可夢也受到70點傷害。"
+          }
+        ],
+        "weakness": "超×2",
+        "retreat": 3,
+        "illustrator": "GOSSAN"
+      },
+      "229/M-P": {
+        "name": "鬼斯",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020123.png",
+        "reg": "J",
+        "elem": "惡",
+        "hp": 70,
+        "stage": "基礎",
+        "dex": "92",
+        "category": "氣體狀寶可夢",
+        "attacks": [
+          {
+            "name": "偷襲",
+            "cost": [
+              "惡"
+            ],
+            "damage": "30",
+            "text": "擲1次硬幣若為反面，則這個招式失敗。"
+          }
+        ],
+        "weakness": "鬥×2",
+        "retreat": 1,
+        "illustrator": "sowsow"
+      },
+      "230/M-P": {
+        "name": "超級席多藍恩ex",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020124.png",
+        "reg": "J",
+        "elem": "鋼",
+        "hp": 300,
+        "stage": "基礎",
+        "dex": "485",
+        "abilities": [
+          {
+            "name": "高密度盔甲",
+            "text": "若這隻寶可夢的HP是全滿的狀態，則這隻寶可夢受到對手的寶可夢招式的傷害「-60」點。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "巨重壓",
+            "cost": [
+              "鋼",
+              "鋼",
+              "鋼"
+            ],
+            "damage": "140",
+            "text": "在下個自己的回合，這隻寶可夢「巨重壓」的傷害「+140」點。"
+          }
+        ],
+        "weakness": "火×2",
+        "resistance": "草-30",
+        "retreat": 4,
+        "illustrator": "Ultimateinudog"
+      },
+      "231/M-P": {
+        "name": "能量回收器",
+        "rarity": "PROMO",
+        "type": "訓練家|物品",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020125.png",
+        "reg": "I",
+        "effect": "從自己的棄牌區選擇最多5張基本能量卡，在給對手看過後放回牌庫並重洗。",
+        "illustrator": "Toyste Beach"
+      },
+      "232/M-P": {
+        "name": "春紫",
+        "rarity": "PROMO",
+        "type": "訓練家|支援者",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020126.png",
+        "reg": "J",
+        "effect": "擲1次硬幣。若為正面，則將自己的戰鬥寶可夢恢復「150」HP，若為反面，則將自己的戰鬥寶可夢恢復「30」HP。",
+        "illustrator": "SENZAKI MAKOTO"
+      },
+      "233/M-P": {
+        "name": "沐淨",
+        "rarity": "PROMO",
+        "type": "訓練家|支援者",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020127.png",
+        "reg": "J",
+        "effect": "從自己的手牌將最多2張寶可夢卡（「擁有規則的寶可夢」除外）丟棄，從牌庫抽出與其張數×3張相同數量的卡。",
+        "illustrator": "nagimiso"
+      },
+      "234/M-P": {
+        "name": "喇叭芽",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020209.png",
+        "reg": "J",
+        "elem": "草",
+        "hp": 60,
+        "stage": "基礎",
+        "dex": "69",
+        "category": "花寶可夢",
+        "attacks": [
+          {
+            "name": "尋找朋友",
+            "cost": [
+              "草"
+            ],
+            "damage": "",
+            "text": "從自己的牌庫選擇1張寶可夢卡，在給對手看過後加入手牌。並且重洗牌庫。"
+          }
+        ],
+        "weakness": "火×2",
+        "retreat": 1,
+        "illustrator": "Yoriyuki Ikegami"
+      },
+      "235/M-P": {
+        "name": "木守宮",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020210.png",
+        "reg": "J",
+        "elem": "草",
+        "hp": 70,
+        "stage": "基礎",
+        "dex": "252",
+        "category": "林蜥寶可夢",
+        "attacks": [
+          {
+            "name": "躲藏",
+            "cost": [
+              "草"
+            ],
+            "damage": "",
+            "text": "擲1次硬幣若為正面，則在下個對手的回合，這隻寶可夢不會受到招式的傷害與效果的影響。"
+          },
+          {
+            "name": "居合斬",
+            "cost": [
+              "草"
+            ],
+            "damage": "10",
+            "text": ""
+          }
+        ],
+        "weakness": "火×2",
+        "retreat": 1,
+        "illustrator": "Alex Braun"
+      },
+      "236/M-P": {
+        "name": "森林蜥蜴",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020211.png",
+        "reg": "J",
+        "elem": "草",
+        "hp": 90,
+        "stage": "1階進化",
+        "evolvesFrom": "木守宮",
+        "dex": "253",
+        "category": "林蜥寶可夢",
+        "attacks": [
+          {
+            "name": "日光刀",
+            "cost": [
+              "草"
+            ],
+            "damage": "40",
+            "text": ""
+          }
+        ],
+        "weakness": "火×2",
+        "retreat": 1,
+        "illustrator": "Kazuki Minami"
+      },
+      "237/M-P": {
+        "name": "利歐路",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020212.png",
+        "reg": "J",
+        "elem": "鬥",
+        "hp": 80,
+        "stage": "基礎",
+        "dex": "447",
+        "category": "波紋寶可夢",
+        "attacks": [
+          {
+            "name": "後踢",
+            "cost": [
+              "無色",
+              "無色"
+            ],
+            "damage": "30",
+            "text": ""
+          }
+        ],
+        "weakness": "超×2",
+        "retreat": 2,
+        "illustrator": "SENZAKI MAKOTO"
+      },
+      "238/M-P": {
+        "name": "大嘴娃",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020213.png",
+        "reg": "J",
+        "elem": "鋼",
+        "hp": 90,
+        "stage": "基礎",
+        "dex": "303",
+        "category": "欺騙寶可夢",
+        "attacks": [
+          {
+            "name": "大顎攻擊",
+            "cost": [
+              "鋼",
+              "鋼",
+              "鋼"
+            ],
+            "damage": "30×",
+            "text": "造成對手的手牌的張數×30點傷害。"
+          }
+        ],
+        "weakness": "火×2",
+        "resistance": "草-30",
+        "retreat": 1,
+        "illustrator": "Terada Tera"
+      },
+      "239/M-P": {
+        "name": "噗隆隆",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020214.png",
+        "reg": "J",
+        "elem": "鋼",
+        "hp": 80,
+        "stage": "基礎",
+        "dex": "965",
+        "category": "單汽缸寶可夢",
+        "attacks": [
+          {
+            "name": "踩",
+            "cost": [
+              "鋼"
+            ],
+            "damage": "20",
+            "text": ""
+          }
+        ],
+        "weakness": "火×2",
+        "resistance": "草-30",
+        "retreat": 2,
+        "illustrator": "Tomokazu Komiya"
+      },
+      "240/M-P": {
+        "name": "圓陸鯊",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020215.png",
+        "reg": "J",
+        "elem": "龍",
+        "hp": 70,
+        "stage": "基礎",
+        "dex": "443",
+        "category": "陸鯊寶可夢",
+        "attacks": [
+          {
+            "name": "龍之波動",
+            "cost": [
+              "水",
+              "鬥"
+            ],
+            "damage": "40",
+            "text": "將自己的牌庫上方1張卡丟棄。"
+          }
+        ],
+        "retreat": 1,
+        "illustrator": "Bun Toujo"
+      },
+      "241/M-P": {
+        "name": "尖牙陸鯊",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020216.png",
+        "reg": "J",
+        "elem": "龍",
+        "hp": 100,
+        "stage": "1階進化",
+        "evolvesFrom": "圓陸鯊",
+        "dex": "444",
+        "category": "洞穴寶可夢",
+        "attacks": [
+          {
+            "name": "龍之波動",
+            "cost": [
+              "水",
+              "鬥"
+            ],
+            "damage": "90",
+            "text": "將自己的牌庫上方2張卡丟棄。"
+          }
+        ],
+        "retreat": 1,
+        "illustrator": "Takeshi Nakamura"
+      },
+      "242/M-P": {
+        "name": "老翁龍",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020217.png",
+        "reg": "J",
+        "elem": "龍",
+        "hp": 130,
+        "stage": "基礎",
+        "dex": "780",
+        "category": "悠遊寶可夢",
+        "attacks": [
+          {
+            "name": "力量氣息",
+            "cost": [
+              "鬥"
+            ],
+            "damage": "30",
+            "text": "從自己的牌庫選擇1張基本能量卡，附於自己的【龍】寶可夢身上。並且重洗牌庫。"
+          },
+          {
+            "name": "潛力",
+            "cost": [
+              "水",
+              "鬥",
+              "無色"
+            ],
+            "damage": "150",
+            "text": "在下個自己的回合，這隻寶可夢無法使用招式。"
+          }
+        ],
+        "retreat": 2,
+        "illustrator": "Dsuke"
+      },
+      "243/M-P": {
+        "name": "水箭龜",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020218.png",
+        "reg": "J",
+        "elem": "水",
+        "hp": 170,
+        "stage": "2階進化",
+        "evolvesFrom": "卡咪龜",
+        "dex": "9",
+        "category": "甲殼寶可夢",
+        "abilities": [
+          {
+            "name": "增水泵",
+            "text": "只要這隻寶可夢在場上，自己的【水】寶可夢使用的招式，對對手的備戰寶可夢造成的傷害「+30」點。這個特性的效果不會重複。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "重磅飛濺",
+            "cost": [
+              "水",
+              "水",
+              "水"
+            ],
+            "damage": "140",
+            "text": ""
+          }
+        ],
+        "weakness": "雷×2",
+        "retreat": 3,
+        "illustrator": "Dsuke"
+      },
+      "244/M-P": {
+        "name": "怪力",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020219.png",
+        "reg": "J",
+        "elem": "鬥",
+        "hp": 180,
+        "stage": "2階進化",
+        "evolvesFrom": "豪力",
+        "dex": "68",
+        "category": "怪力寶可夢",
+        "abilities": [
+          {
+            "name": "練過的手臂",
+            "text": "這隻寶可夢使用招式的傷害，不計算抵抗力與對手的戰鬥寶可夢身上的附加效果。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "奮勇戰鬥",
+            "cost": [
+              "鬥",
+              "無色",
+              "無色",
+              "無色"
+            ],
+            "damage": "250",
+            "text": "這隻寶可夢也受到20點傷害。"
+          }
+        ],
+        "weakness": "超×2",
+        "retreat": 3,
+        "illustrator": "Shiburingaru"
+      },
+      "245/M-P": {
+        "name": "超級路卡利歐Zex",
+        "rarity": "PROMO",
+        "type": "寶可夢",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020220.png",
+        "reg": "J",
+        "elem": "鋼",
+        "hp": 330,
+        "stage": "1階進化",
+        "evolvesFrom": "利歐路",
+        "abilities": [
+          {
+            "name": "波導探求者",
+            "text": "若這隻寶可夢在戰鬥場上，則在自己的回合時可使用1次。從自己的牌庫選擇1張支援者卡，在給對手看過後加入手牌。並且重洗牌庫。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "舞力拳",
+            "cost": [
+              "鋼",
+              "鋼"
+            ],
+            "damage": "120+",
+            "text": "若對手的戰鬥寶可夢為「寶可夢【ex】」，則增加120點傷害。"
+          }
+        ],
+        "weakness": "火×2",
+        "resistance": "草-30",
+        "retreat": 2,
+        "illustrator": "5ban Graphics"
+      },
+      "246/M-P": {
+        "name": "基本【水】能量",
+        "rarity": "PROMO",
+        "type": "基本能量",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020221.png",
+        "reg": "None"
+      },
+      "247/M-P": {
+        "name": "基本【鬥】能量",
+        "rarity": "PROMO",
+        "type": "基本能量",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020222.png",
+        "reg": "None"
+      },
+      "248/M-P": {
+        "name": "基本【鋼】能量",
+        "rarity": "PROMO",
+        "type": "基本能量",
+        "image": "https://asia.pokemon-card.com/tw/card-img/tw00020223.png",
+        "reg": "None"
       }
     }
   }
