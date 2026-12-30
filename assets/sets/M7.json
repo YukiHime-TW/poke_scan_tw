@@ -2,7 +2,7 @@
   "M7": {
     "name": "擴充包「波導探求者」",
     "releaseDate": "2026-12-04",
-    "match_reg": "J",
+    "match_reg": "IJ",
     "cards": {
       "001/078": {
         "name": "喇叭芽",
@@ -2313,6 +2313,871 @@
         "reg": "J",
         "effect": "雙方玩家在每個自己的回合時，可使用1次，可將自己的所有寶可夢（「擁有規則的寶可夢」除外）各恢復「20」HP。",
         "illustrator": "AYUMI ODASHIMA"
+      },
+      "079/078": {
+        "name": "喇叭芽",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/079.webp",
+        "reg": "J",
+        "elem": "草",
+        "hp": 60,
+        "stage": "基礎",
+        "dex": "69",
+        "category": "花寶可夢",
+        "attacks": [
+          {
+            "name": "尋找朋友",
+            "cost": [
+              "草"
+            ],
+            "damage": "",
+            "text": "從自己的牌庫選擇1張寶可夢卡，在給對手看過後加入手牌。並且重洗牌庫。"
+          }
+        ],
+        "weakness": "火×2",
+        "retreat": 1
+      },
+      "080/078": {
+        "name": "九尾",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/080.webp",
+        "reg": "J",
+        "elem": "火",
+        "hp": 110,
+        "stage": "1階進化",
+        "evolvesFrom": "六尾",
+        "dex": "38",
+        "category": "狐狸寶可夢",
+        "abilities": [
+          {
+            "name": "障眼法",
+            "text": "若自己的手牌為5張，則這隻寶可夢就算【昏厥】，對手也無法獲得獎賞卡。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "灼燒",
+            "cost": [
+              "火"
+            ],
+            "damage": "40",
+            "text": "將對手的戰鬥寶可夢【灼傷】。"
+          }
+        ],
+        "weakness": "水×2",
+        "retreat": 1
+      },
+      "081/078": {
+        "name": "水箭龜",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/081.webp",
+        "reg": "J",
+        "elem": "水",
+        "hp": 170,
+        "stage": "2階進化",
+        "evolvesFrom": "卡咪龜",
+        "dex": "9",
+        "category": "甲殼寶可夢",
+        "abilities": [
+          {
+            "name": "增水泵",
+            "text": "只要這隻寶可夢在場上，自己的【水】寶可夢使用的招式，對對手的備戰寶可夢造成的傷害「+30」點。這個特性的效果不會重複。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "重磅飛濺",
+            "cost": [
+              "水",
+              "水",
+              "水"
+            ],
+            "damage": "140",
+            "text": ""
+          }
+        ],
+        "weakness": "雷×2",
+        "retreat": 3
+      },
+      "082/078": {
+        "name": "泳圈鼬",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/082.webp",
+        "reg": "J",
+        "elem": "水",
+        "hp": 70,
+        "stage": "基礎",
+        "dex": "418",
+        "category": "海鼬寶可夢",
+        "attacks": [
+          {
+            "name": "引路",
+            "cost": [
+              "無色"
+            ],
+            "damage": "",
+            "text": "從自己的牌庫選擇1張支援者卡，在給對手看過後加入手牌。並且重洗牌庫。"
+          },
+          {
+            "name": "咬住",
+            "cost": [
+              "水"
+            ],
+            "damage": "10",
+            "text": ""
+          }
+        ],
+        "weakness": "雷×2",
+        "retreat": 1
+      },
+      "083/078": {
+        "name": "智揮猩",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/083.webp",
+        "reg": "J",
+        "elem": "超",
+        "hp": 120,
+        "stage": "基礎",
+        "dex": "765",
+        "category": "賢者寶可夢",
+        "attacks": [
+          {
+            "name": "擊倒",
+            "cost": [
+              "超"
+            ],
+            "damage": "20",
+            "text": ""
+          },
+          {
+            "name": "賢者的指令",
+            "cost": [
+              "無色",
+              "無色",
+              "無色"
+            ],
+            "damage": "60×",
+            "text": "造成自己的備戰區的「超級進化寶可夢【ex】」的數量×60點傷害。"
+          }
+        ],
+        "weakness": "惡×2",
+        "resistance": "鬥-30",
+        "retreat": 2
+      },
+      "084/078": {
+        "name": "布莉姆溫",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/084.webp",
+        "reg": "J",
+        "elem": "超",
+        "hp": 150,
+        "stage": "2階進化",
+        "evolvesFrom": "提布莉姆",
+        "dex": "858",
+        "category": "寂靜寶可夢",
+        "attacks": [
+          {
+            "name": "幻象光線",
+            "cost": [
+              "超"
+            ],
+            "damage": "40",
+            "text": "將對手的戰鬥寶可夢【混亂】。"
+          },
+          {
+            "name": "魔法觸手",
+            "cost": [
+              "超",
+              "超"
+            ],
+            "damage": "100+",
+            "text": "將雙方的牌庫上方各1張卡丟棄，增加其中訓練家卡的張數×100點傷害。"
+          }
+        ],
+        "weakness": "惡×2",
+        "resistance": "鬥-30",
+        "retreat": 2
+      },
+      "085/078": {
+        "name": "利歐路",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/085.webp",
+        "reg": "J",
+        "elem": "鬥",
+        "hp": 80,
+        "stage": "基礎",
+        "dex": "447",
+        "category": "波紋寶可夢",
+        "attacks": [
+          {
+            "name": "後踢",
+            "cost": [
+              "無色",
+              "無色"
+            ],
+            "damage": "30",
+            "text": ""
+          }
+        ],
+        "weakness": "超×2",
+        "retreat": 2
+      },
+      "086/078": {
+        "name": "摔角鷹人",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/086.webp",
+        "reg": "J",
+        "elem": "鬥",
+        "hp": 80,
+        "stage": "基礎",
+        "dex": "701",
+        "category": "摔角寶可夢",
+        "abilities": [
+          {
+            "name": "振奮聲援",
+            "text": "只要這隻寶可夢在場上，自己的寶可夢使用招式「奮勇戰鬥」所需的能量，減少1個【無】能量。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "推擊",
+            "cost": [
+              "鬥",
+              "無色"
+            ],
+            "damage": "40",
+            "text": ""
+          }
+        ],
+        "weakness": "超×2",
+        "retreat": 1
+      },
+      "087/078": {
+        "name": "列陣兵",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/087.webp",
+        "reg": "J",
+        "elem": "鬥",
+        "hp": 90,
+        "stage": "基礎",
+        "dex": "870",
+        "category": "陣形寶可夢",
+        "abilities": [
+          {
+            "name": "團結之陣",
+            "text": "若這隻寶可夢在戰鬥場上，則在自己的回合時可使用1次。從牌庫附給自己的所有名稱中有「列陣兵」的備戰寶可夢各1張「基本【鬥】能量」卡。並且重洗牌庫。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "強力攻擊",
+            "cost": [
+              "鬥",
+              "鬥",
+              "鬥"
+            ],
+            "damage": "120",
+            "text": "選擇1個這隻寶可夢身上附加的能量，將其丟棄。"
+          }
+        ],
+        "weakness": "超×2",
+        "retreat": 1
+      },
+      "088/078": {
+        "name": "晶光芽",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/088.webp",
+        "reg": "J",
+        "elem": "惡",
+        "hp": 70,
+        "stage": "基礎",
+        "dex": "969",
+        "category": "礦石寶可夢",
+        "attacks": [
+          {
+            "name": "噴毒",
+            "cost": [
+              "惡"
+            ],
+            "damage": "10",
+            "text": "將對手的戰鬥寶可夢【中毒】。"
+          }
+        ],
+        "weakness": "鬥×2",
+        "retreat": 2
+      },
+      "089/078": {
+        "name": "貓老大",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/089.webp",
+        "reg": "J",
+        "elem": "無色",
+        "hp": 100,
+        "stage": "1階進化",
+        "evolvesFrom": "喵喵",
+        "dex": "53",
+        "category": "暹羅貓寶可夢",
+        "abilities": [
+          {
+            "name": "招財進寶",
+            "text": "若自己的場上有2隻以上持有招式「聚寶功」的寶可夢，則在自己的回合時可使用1次。從自己的牌庫抽出2張卡。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "貪慾斬",
+            "cost": [
+              "無色",
+              "無色",
+              "無色"
+            ],
+            "damage": "20×",
+            "text": "造成自己的手牌的張數×20點傷害。"
+          }
+        ],
+        "weakness": "鬥×2",
+        "retreat": 1
+      },
+      "090/078": {
+        "name": "雷吉奇卡斯",
+        "rarity": "AR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/090.webp",
+        "reg": "J",
+        "elem": "無色",
+        "hp": 160,
+        "stage": "基礎",
+        "dex": "486",
+        "category": "巨大寶可夢",
+        "attacks": [
+          {
+            "name": "破壞捶擊",
+            "cost": [
+              "無色",
+              "無色",
+              "無色"
+            ],
+            "damage": "120+",
+            "text": "若希望，將自己的牌庫上方最多10張卡丟棄，增加其張數×10點傷害。"
+          }
+        ],
+        "weakness": "鬥×2",
+        "retreat": 4
+      },
+      "091/078": {
+        "name": "蜥蜴王ex",
+        "rarity": "SR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/091.webp",
+        "reg": "J",
+        "elem": "草",
+        "hp": 310,
+        "stage": "2階進化",
+        "evolvesFrom": "森林蜥蜴",
+        "dex": "254",
+        "attacks": [
+          {
+            "name": "毒之爪",
+            "cost": [
+              "草"
+            ],
+            "damage": "40",
+            "text": "將對手的戰鬥寶可夢【中毒】。"
+          },
+          {
+            "name": "刺殺利刃",
+            "cost": [
+              "草",
+              "草"
+            ],
+            "damage": "160+",
+            "text": "增加對手的戰鬥寶可夢處於特殊狀態的數量×50點傷害。"
+          }
+        ],
+        "weakness": "火×2",
+        "retreat": 1
+      },
+      "092/078": {
+        "name": "浮潛鼬ex",
+        "rarity": "SR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/092.webp",
+        "reg": "J",
+        "elem": "水",
+        "hp": 260,
+        "stage": "1階進化",
+        "evolvesFrom": "泳圈鼬",
+        "dex": "419",
+        "attacks": [
+          {
+            "name": "衝勁螺旋",
+            "cost": [
+              "水",
+              "無色"
+            ],
+            "damage": "40+",
+            "text": "從自己的手牌將任意數量的「吉憲的熱血」給對手看過後，增加其張數×100點傷害。然後，將給對手看過的「吉憲的熱血」放回牌庫並重洗。"
+          },
+          {
+            "name": "攀瀑",
+            "cost": [
+              "水",
+              "無色",
+              "無色"
+            ],
+            "damage": "150",
+            "text": ""
+          }
+        ],
+        "weakness": "雷×2",
+        "retreat": 1
+      },
+      "093/078": {
+        "name": "超級阿勃梭魯Zex",
+        "rarity": "SR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/093.webp",
+        "reg": "J",
+        "elem": "超",
+        "hp": 270,
+        "stage": "基礎",
+        "dex": "359",
+        "attacks": [
+          {
+            "name": "血紅恐懼",
+            "cost": [
+              "超",
+              "超",
+              "無色"
+            ],
+            "damage": "160",
+            "text": "在下個對手的回合，對手無法從手牌附上特殊能量卡，也無法使出競技場卡。"
+          }
+        ],
+        "weakness": "惡×2",
+        "resistance": "鬥-30",
+        "retreat": 1
+      },
+      "094/078": {
+        "name": "象徵鳥ex",
+        "rarity": "SR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/094.webp",
+        "reg": "J",
+        "elem": "超",
+        "hp": 210,
+        "stage": "基礎",
+        "dex": "561",
+        "abilities": [
+          {
+            "name": "超級護身",
+            "text": "這隻寶可夢不會受到對手的「超級進化寶可夢【ex】」招式的傷害。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "能量旋風",
+            "cost": [
+              "無色",
+              "無色",
+              "無色"
+            ],
+            "damage": "140",
+            "text": "選擇1個這隻寶可夢身上附加的能量，改附於備戰寶可夢身上。"
+          }
+        ],
+        "weakness": "惡×2",
+        "resistance": "鬥-30",
+        "retreat": 1
+      },
+      "095/078": {
+        "name": "超級晶光花ex",
+        "rarity": "SR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/095.webp",
+        "reg": "J",
+        "elem": "惡",
+        "hp": 320,
+        "stage": "1階進化",
+        "evolvesFrom": "晶光芽",
+        "dex": "970",
+        "attacks": [
+          {
+            "name": "毒晶寶石",
+            "cost": [
+              "惡",
+              "惡"
+            ],
+            "damage": "",
+            "text": "在對手的2隻寶可夢身上放置傷害指示物直到各自的剩餘HP變為「60」為止。"
+          },
+          {
+            "name": "大迴轉",
+            "cost": [
+              "惡",
+              "惡",
+              "無色"
+            ],
+            "damage": "250",
+            "text": "在下個自己的回合，這隻寶可夢無法使用招式。"
+          }
+        ],
+        "weakness": "鬥×2",
+        "retreat": 3
+      },
+      "096/078": {
+        "name": "超級路卡利歐Zex",
+        "rarity": "SR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/096.webp",
+        "reg": "J",
+        "elem": "鋼",
+        "hp": 330,
+        "stage": "1階進化",
+        "evolvesFrom": "利歐路",
+        "dex": "448",
+        "abilities": [
+          {
+            "name": "波導探求者",
+            "text": "若這隻寶可夢在戰鬥場上，則在自己的回合時可使用1次。從自己的牌庫選擇1張支援者卡，在給對手看過後加入手牌。並且重洗牌庫。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "舞力拳",
+            "cost": [
+              "鋼",
+              "鋼"
+            ],
+            "damage": "120+",
+            "text": "若對手的戰鬥寶可夢為「寶可夢【ex】」，則增加120點傷害。"
+          }
+        ],
+        "weakness": "火×2",
+        "resistance": "草-30",
+        "retreat": 2
+      },
+      "097/078": {
+        "name": "托戈德瑪爾ex",
+        "rarity": "SR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/097.webp",
+        "reg": "J",
+        "elem": "鋼",
+        "hp": 170,
+        "stage": "基礎",
+        "dex": "777",
+        "abilities": [
+          {
+            "name": "雙重屬性",
+            "text": "只要這隻寶可夢在場上，改為【雷】與【鋼】2種屬性。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "全力尖刺",
+            "cost": [
+              "鋼",
+              "鋼",
+              "無色"
+            ],
+            "damage": "180",
+            "text": "在下個自己的回合，這隻寶可夢「全力尖刺」的傷害改為「60」點。"
+          }
+        ],
+        "weakness": "火×2",
+        "resistance": "草-30",
+        "retreat": 1
+      },
+      "098/078": {
+        "name": "超級烈咬陸鯊Zex",
+        "rarity": "SR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/098.webp",
+        "reg": "J",
+        "elem": "龍",
+        "hp": 360,
+        "stage": "2階進化",
+        "evolvesFrom": "尖牙陸鯊",
+        "dex": "445",
+        "attacks": [
+          {
+            "name": "烈龍復仇者",
+            "cost": [
+              "水",
+              "鬥"
+            ],
+            "damage": "30×",
+            "text": "造成自己的棄牌區的【龍】寶可夢卡的張數×30點傷害。"
+          },
+          {
+            "name": "音波刀鋒",
+            "cost": [
+              "水",
+              "鬥",
+              "無色"
+            ],
+            "damage": "240",
+            "text": "這個招式的傷害不計算對手的戰鬥寶可夢身上的附加效果。"
+          }
+        ],
+        "retreat": 1
+      },
+      "099/078": {
+        "name": "寶可裝置3.0",
+        "rarity": "SR",
+        "type": "訓練家|物品",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/099.webp",
+        "reg": "I",
+        "effect": "查看自己的牌庫上方7張卡。選擇其中1張支援者卡，在給對手看過後加入手牌。將剩餘卡放回牌庫並重洗。",
+        "illustrator": "Toyste Beach"
+      },
+      "100/078": {
+        "name": "牽絆披帶",
+        "rarity": "SR",
+        "type": "訓練家|道具",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/100.webp",
+        "reg": "J",
+        "effect": "附有這張卡的「超級進化寶可夢【ex】」受到對手的寶可夢招式的傷害而【昏厥】時，從自己的牌庫任意選擇1張卡加入手牌。並且重洗牌庫。"
+      },
+      "101/078": {
+        "name": "可爾妮的全力",
+        "rarity": "SR",
+        "type": "訓練家|支援者",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/101.webp",
+        "reg": "J",
+        "effect": "在這個回合，自己的「超級進化寶可夢【ex】」使用的招式，對對手的戰鬥寶可夢造成的傷害，依對手已經獲得的獎賞卡每1張「+20」點。"
+      },
+      "102/078": {
+        "name": "吉憲的熱血",
+        "rarity": "SR",
+        "type": "訓練家|支援者",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/102.webp",
+        "reg": "J",
+        "effect": "選擇1隻自己的場上的【水】寶可夢，將那隻寶可夢與附加的卡全部放回牌庫並重洗。"
+      },
+      "103/078": {
+        "name": "記者",
+        "rarity": "SR",
+        "type": "訓練家|支援者",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/103.webp",
+        "reg": "J",
+        "effect": "從自己的牌庫抽出2張卡。查看對手的手牌。查看對手的牌庫上方1張卡，回復原樣。"
+      },
+      "104/078": {
+        "name": "戰鬥體育場",
+        "rarity": "SR",
+        "type": "訓練家|競技場",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/104.webp",
+        "reg": "J",
+        "effect": "雙方玩家在每個自己的回合時，可使用1次，可將自己的所有寶可夢（「擁有規則的寶可夢」除外）各恢復「20」HP。"
+      },
+      "105/078": {
+        "name": "感應【超】能量",
+        "rarity": "SR",
+        "type": "特殊能量",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/105.webp",
+        "reg": "J",
+        "effect": "只要這張卡附於寶可夢身上，視為提供1個【超】能量。\n\n從手牌將這張卡附於【超】寶可夢身上時，從自己的牌庫選擇最多2張【超】屬性的【基礎】寶可夢卡，放置於備戰區。並且重洗牌庫。"
+      },
+      "106/078": {
+        "name": "暗影【惡】能量",
+        "rarity": "SR",
+        "type": "特殊能量",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/106.webp",
+        "reg": "J",
+        "effect": "只要這張卡附於寶可夢身上，視為提供1個【惡】能量。\n \n 只要附有這張卡的【惡】寶可夢在備戰區，不會受到對手的招式的傷害。"
+      },
+      "107/078": {
+        "name": "磁鐵【鋼】能量",
+        "rarity": "SR",
+        "type": "特殊能量",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/107.webp",
+        "reg": "J",
+        "effect": "只要這張卡附於寶可夢身上，視為提供1個【鋼】能量。\n\n附有這張卡的【鋼】寶可夢【撤退】所需的能量全部消除。"
+      },
+      "108/078": {
+        "name": "超級阿勃梭魯Zex",
+        "rarity": "SAR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/108.webp",
+        "reg": "J",
+        "elem": "超",
+        "hp": 270,
+        "stage": "基礎",
+        "dex": "359",
+        "attacks": [
+          {
+            "name": "血紅恐懼",
+            "cost": [
+              "超",
+              "超",
+              "無色"
+            ],
+            "damage": "160",
+            "text": "在下個對手的回合，對手無法從手牌附上特殊能量卡，也無法使出競技場卡。"
+          }
+        ],
+        "weakness": "惡×2",
+        "resistance": "鬥-30",
+        "retreat": 1
+      },
+      "109/078": {
+        "name": "象徵鳥ex",
+        "rarity": "SAR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/109.webp",
+        "reg": "J",
+        "elem": "超",
+        "hp": 210,
+        "stage": "基礎",
+        "dex": "561",
+        "abilities": [
+          {
+            "name": "超級護身",
+            "text": "這隻寶可夢不會受到對手的「超級進化寶可夢【ex】」招式的傷害。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "能量旋風",
+            "cost": [
+              "無色",
+              "無色",
+              "無色"
+            ],
+            "damage": "140",
+            "text": "選擇1個這隻寶可夢身上附加的能量，改附於備戰寶可夢身上。"
+          }
+        ],
+        "weakness": "惡×2",
+        "resistance": "鬥-30",
+        "retreat": 1
+      },
+      "110/078": {
+        "name": "超級路卡利歐Zex",
+        "rarity": "SAR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/110.webp",
+        "reg": "J",
+        "elem": "鋼",
+        "hp": 330,
+        "stage": "1階進化",
+        "evolvesFrom": "利歐路",
+        "dex": "448",
+        "abilities": [
+          {
+            "name": "波導探求者",
+            "text": "若這隻寶可夢在戰鬥場上，則在自己的回合時可使用1次。從自己的牌庫選擇1張支援者卡，在給對手看過後加入手牌。並且重洗牌庫。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "舞力拳",
+            "cost": [
+              "鋼",
+              "鋼"
+            ],
+            "damage": "120+",
+            "text": "若對手的戰鬥寶可夢為「寶可夢【ex】」，則增加120點傷害。"
+          }
+        ],
+        "weakness": "火×2",
+        "resistance": "草-30",
+        "retreat": 2
+      },
+      "111/078": {
+        "name": "超級烈咬陸鯊Zex",
+        "rarity": "SAR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/111.webp",
+        "reg": "J",
+        "elem": "龍",
+        "hp": 360,
+        "stage": "2階進化",
+        "evolvesFrom": "尖牙陸鯊",
+        "dex": "445",
+        "attacks": [
+          {
+            "name": "烈龍復仇者",
+            "cost": [
+              "水",
+              "鬥"
+            ],
+            "damage": "30×",
+            "text": "造成自己的棄牌區的【龍】寶可夢卡的張數×30點傷害。"
+          },
+          {
+            "name": "音波刀鋒",
+            "cost": [
+              "水",
+              "鬥",
+              "無色"
+            ],
+            "damage": "240",
+            "text": "這個招式的傷害不計算對手的戰鬥寶可夢身上的附加效果。"
+          }
+        ],
+        "retreat": 1
+      },
+      "112/078": {
+        "name": "可爾妮的全力",
+        "rarity": "SAR",
+        "type": "訓練家|支援者",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/112.webp",
+        "reg": "J",
+        "effect": "在這個回合，自己的「超級進化寶可夢【ex】」使用的招式，對對手的戰鬥寶可夢造成的傷害，依對手已經獲得的獎賞卡每1張「+20」點。"
+      },
+      "113/078": {
+        "name": "吉憲的熱血",
+        "rarity": "SAR",
+        "type": "訓練家|支援者",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/113.webp",
+        "reg": "J",
+        "effect": "選擇1隻自己的場上的【水】寶可夢，將那隻寶可夢與附加的卡全部放回牌庫並重洗。"
+      },
+      "114/078": {
+        "name": "超級路卡利歐Zex",
+        "rarity": "MUR",
+        "type": "寶可夢",
+        "image": "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/refs/heads/main/assets/sample_images/M7/114.webp",
+        "reg": "J",
+        "elem": "鋼",
+        "hp": 330,
+        "stage": "1階進化",
+        "evolvesFrom": "利歐路",
+        "dex": "448",
+        "abilities": [
+          {
+            "name": "波導探求者",
+            "text": "若這隻寶可夢在戰鬥場上，則在自己的回合時可使用1次。從自己的牌庫選擇1張支援者卡，在給對手看過後加入手牌。並且重洗牌庫。"
+          }
+        ],
+        "attacks": [
+          {
+            "name": "舞力拳",
+            "cost": [
+              "鋼",
+              "鋼"
+            ],
+            "damage": "120+",
+            "text": "若對手的戰鬥寶可夢為「寶可夢【ex】」，則增加120點傷害。"
+          }
+        ],
+        "weakness": "火×2",
+        "resistance": "草-30",
+        "retreat": 2
       }
     }
   }
