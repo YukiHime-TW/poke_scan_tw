@@ -70,6 +70,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
 
           const SizedBox(height: 8),
+          _sectionLabel("卡表資料"),
+          ListTile(
+            leading: prov.isSyncingDatabase
+                ? const SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: CircularProgressIndicator(strokeWidth: 2.5),
+                  )
+                : const Icon(Icons.sync),
+            title: const Text("檢查卡表更新"),
+            subtitle: Text(prov.isSyncingDatabase
+                ? "正在從雲端檢查最新卡包與卡圖…"
+                : "手動同步最新擴充包、高罕卡圖與賽制規則"),
+            enabled: !prov.isSyncingDatabase,
+            onTap: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final msg = await prov.refreshDatabase();
+              messenger.showSnackBar(SnackBar(content: Text(msg)));
+            },
+          ),
+
+          const SizedBox(height: 8),
           _sectionLabel("收藏資料"),
           ListTile(
             leading: const Icon(Icons.delete_forever, color: Colors.red),

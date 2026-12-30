@@ -40,12 +40,14 @@ class CollectionProvider with ChangeNotifier {
   // 稀有度順序、標準賽制 reg 清單、機制標籤順序（啟動時抓 main，離線用 bundled）
   List<String> _rarityOrder = [];
   Set<String> _standardRegs = {};
+  Set<String> _baseStandardNames = {}; // formats.json 裡的原始卡名
   Set<String> _standardNames = {}; // reg 非 H/I/J 但官方仍列為標準合法的卡名
   Set<String> _bannedIds = {}; // 全面禁用卡「setCode-num」
   List<String> _tagOrder = [];
   List<DeckRule> _deckRules = []; // 追加組牌規則（光輝 / ACE SPEC / ◇ …）
   String? _feedbackUrl; // 「回報問題」入口網址（來自 formats.json，沒有就不顯示入口）
   bool _loadFailed = false; // 卡片資料庫最後一次載入是否整包失敗（空的）
+  bool _isSyncingDatabase = false; // 是否正在從遠端同步最新卡表
 
   // --- GitHub Raw 網址配置 ---
   final String _remoteBaseUrl =
@@ -53,6 +55,7 @@ class CollectionProvider with ChangeNotifier {
 
   bool get isLoading => _isLoading;
   bool get loadFailed => _loadFailed;
+  bool get isSyncingDatabase => _isSyncingDatabase;
   bool get stocktakeActive => _stocktake != null;
   int get stocktakeScanned =>
       _stocktake?.values.fold<int>(0, (a, b) => a + b) ?? 0;
@@ -288,100 +291,171 @@ class CollectionProvider with ChangeNotifier {
   }
 
   Future<void> _loadDatabase() async {
+    List<String> setCodes = [];
     try {
       // 1. 取得索引 (優先找網路，失敗則找內建)
-      List<dynamic> setList = await _fetchIndex();
+      final setList = await _fetchIndex();
+      setCodes = setList.map((e) => e.toString()).toList();
       _database = {};
 
-      // 2. 平行下載/讀取所有擴充包
-      List<Future<Map<String, dynamic>?>> futures = setList.map((code) async {
-        String? jsonString = await _loadSetJson(code.toString());
-        if (jsonString != null && jsonString.isNotEmpty) {
+      if (kIsWeb) {
+        // 網頁版：無本機硬碟快取，改以限流併發直接從遠端載入（避免一次 134 條連線塞爆）
+        await _runWithConcurrency<String>(setCodes, 8, (code, client) async {
           try {
-            return json.decode(jsonString) as Map<String, dynamic>;
+            final res = await client
+                .get(Uri.parse('$_remoteBaseUrl/sets/$code.json'))
+                .timeout(const Duration(seconds: 20));
+            if (res.statusCode == 200 && res.body.isNotEmpty) {
+              final decoded = json.decode(res.body) as Map<String, dynamic>;
+              _database.addAll(decoded);
+            }
           } catch (e) {
-            print("❌ 解析 JSON 失敗 ($code): $e");
+            print("❌ 網頁載入卡包失敗 ($code): $e");
           }
+        });
+      } else {
+        // 手機 / 桌面版：先秒讀本機快取或內建 APK 資源，讓畫面立刻可看
+        final directory = await getApplicationDocumentsDirectory();
+        final missingLocally = <String>[];
+
+        final results = await Future.wait(setCodes.map((code) async {
+          final jsonString = await _loadLocalSetJson(code, directory);
+          if (jsonString != null && jsonString.isNotEmpty) {
+            try {
+              return json.decode(jsonString) as Map<String, dynamic>;
+            } catch (e) {
+              print("❌ 解析本機 JSON 失敗 ($code): $e");
+            }
+          }
+          missingLocally.add(code);
+          return null;
+        }));
+
+        for (final data in results) {
+          if (data != null) _database.addAll(data);
         }
-        return null;
-      }).toList();
 
-      final results = await Future.wait(futures);
-
-      // 3. 關鍵修正：合併所有 JSON 到最頂層
-      for (var data in results) {
-        if (data != null) {
-          _database.addAll(data);
+        // 若遠端 index 有本機與 APK 都還沒有的新卡包，啟動時先抓下來
+        if (missingLocally.isNotEmpty) {
+          await _syncSetsFromRemote(missingLocally, directory: directory);
         }
       }
 
       print("✅ 資料庫初始化完成，共載入 ${_database.length} 個擴充包");
 
-      // 設定檔（稀有度順序、賽制清單）
-      final ro = await _loadJsonConfig('rarity_order.json');
-      if (ro is List) _rarityOrder = ro.map((e) => e.toString()).toList();
-      final fmt = await _loadJsonConfig('formats.json');
-      if (fmt is Map && fmt['standard'] is List) {
-        _standardRegs = (fmt['standard'] as List)
-            .map((e) => e.toString().toUpperCase())
-            .toSet();
-      }
-      if (fmt is Map && fmt['standardNames'] is List) {
-        // 官方「過往可用卡清單」是以卡名列出，但同一張卡有帶角色副標的異圖
-        // （例：「老大的指令 赤日」「老大的指令 魁奇思」都是「老大的指令」），
-        // 這些也算標準合法。展開成完整卡名集合，讓比對維持精確相等即可。
-        final base =
-            (fmt['standardNames'] as List).map((e) => e.toString()).toSet();
-        final expanded = <String>{...base};
-        for (final sd in _database.values) {
-          final cards = (sd is Map) ? sd['cards'] : null;
-          if (cards is! Map) continue;
-          for (final c in cards.values) {
-            final n = (c is Map ? c['name'] : null)?.toString() ?? '';
-            if (n.isEmpty || expanded.contains(n)) continue;
-            for (final b in base) {
-              if (n.startsWith('$b ') ||
-                  n.startsWith('$b（') ||
-                  n.startsWith('$b(')) {
-                expanded.add(n);
-                break;
-              }
-            }
-          }
-        }
-        _standardNames = expanded;
-      }
-      if (fmt is Map && fmt['banned'] is List) {
-        _bannedIds = (fmt['banned'] as List).map((e) => e.toString()).toSet();
-      }
-      if (fmt is Map && (fmt['feedbackUrl']?.toString().isNotEmpty ?? false)) {
-        _feedbackUrl = fmt['feedbackUrl'].toString();
-      }
-      final to = await _loadJsonConfig('tags_order.json');
-      if (to is List) _tagOrder = to.map((e) => e.toString()).toList();
-      final dr = await _loadJsonConfig('deck_rules.json');
-      if (dr is Map && dr['cardLimits'] is List) {
-        _deckRules = (dr['cardLimits'] as List)
-            .whereType<Map>()
-            .map((e) => DeckRule.fromJson(e.cast<String, dynamic>()))
-            .toList();
-      }
+      await _loadConfigs();
     } catch (e) {
       print("⚠️ 初始化資料庫發生嚴重錯誤: $e");
     }
 
     // 一張卡都沒載到 = 這次載入整包失敗（網路 + 內建都拿不到），讓 UI 顯示重試
     _loadFailed = _database.isEmpty;
+
+    // 手機 / 桌面版：在背景依「發售日新→舊」限流同步最新卡表，不阻塞啟動
+    if (!kIsWeb && setCodes.isNotEmpty) {
+      _syncRemoteDatabase(setCodes);
+    }
+  }
+
+  /// 設定檔（稀有度順序、賽制清單、標籤順序、組牌規則）。
+  Future<void> _loadConfigs({bool bypassCache = false}) async {
+    final ro =
+        await _loadJsonConfig('rarity_order.json', bypassCache: bypassCache);
+    if (ro is List) _rarityOrder = ro.map((e) => e.toString()).toList();
+
+    final fmt =
+        await _loadJsonConfig('formats.json', bypassCache: bypassCache);
+    if (fmt is Map && fmt['standard'] is List) {
+      _standardRegs = (fmt['standard'] as List)
+          .map((e) => e.toString().toUpperCase())
+          .toSet();
+    }
+    if (fmt is Map && fmt['standardNames'] is List) {
+      _baseStandardNames =
+          (fmt['standardNames'] as List).map((e) => e.toString()).toSet();
+      _rebuildStandardNames();
+    }
+    if (fmt is Map && fmt['banned'] is List) {
+      _bannedIds = (fmt['banned'] as List).map((e) => e.toString()).toSet();
+    }
+    if (fmt is Map && (fmt['feedbackUrl']?.toString().isNotEmpty ?? false)) {
+      _feedbackUrl = fmt['feedbackUrl'].toString();
+    }
+
+    final to =
+        await _loadJsonConfig('tags_order.json', bypassCache: bypassCache);
+    if (to is List) _tagOrder = to.map((e) => e.toString()).toList();
+
+    final dr =
+        await _loadJsonConfig('deck_rules.json', bypassCache: bypassCache);
+    if (dr is Map && dr['cardLimits'] is List) {
+      _deckRules = (dr['cardLimits'] as List)
+          .whereType<Map>()
+          .map((e) => DeckRule.fromJson(e.cast<String, dynamic>()))
+          .toList();
+    }
+  }
+
+  /// 官方「過往可用卡清單」是以卡名列出，但同一張卡有帶角色副標的異圖
+  /// （例：「老大的指令 赤日」「老大的指令 魁奇思」都是「老大的指令」），
+  /// 這些也算標準合法。展開成完整卡名集合，讓比對維持精確相等即可。
+  void _rebuildStandardNames() {
+    if (_baseStandardNames.isEmpty) return;
+    final expanded = <String>{..._baseStandardNames};
+    for (final sd in _database.values) {
+      final cards = (sd is Map) ? sd['cards'] : null;
+      if (cards is! Map) continue;
+      for (final c in cards.values) {
+        final n = (c is Map ? c['name'] : null)?.toString() ?? '';
+        if (n.isEmpty || expanded.contains(n)) continue;
+        for (final b in _baseStandardNames) {
+          if (n.startsWith('$b ') ||
+              n.startsWith('$b（') ||
+              n.startsWith('$b(')) {
+            expanded.add(n);
+            break;
+          }
+        }
+      }
+    }
+    _standardNames = expanded;
+  }
+
+  /// 手動檢查並更新最新卡表與設定檔（設定頁按鈕使用）。
+  /// 回傳給使用者看的一句結果摘要。
+  Future<String> refreshDatabase() async {
+    if (_isSyncingDatabase) return "正在檢查更新中，請稍候…";
+    final setList = await _fetchIndex(bypassCache: true);
+    final setCodes = setList.map((e) => e.toString()).toList();
+    await _loadConfigs(bypassCache: true);
+    final (updated, failed) =
+        await _syncRemoteDatabase(setCodes, bypassCache: true);
+    _loadFailed = _database.isEmpty;
+    if (updated > 0) {
+      return failed > 0
+          ? "已更新 $updated 個卡包（另有 $failed 個連線失敗）"
+          : "已更新 $updated 個卡包";
+    }
+    if (failed > 0) return "檢查更新失敗，請確認網路連線後再試";
+    return "目前已是最新卡表";
   }
 
   // --- 資料讀取與更新邏輯 ---
 
+  String _remoteUrl(String relativePath, {bool bypassCache = false}) {
+    final base = '$_remoteBaseUrl/$relativePath';
+    return bypassCache
+        ? '$base?t=${DateTime.now().millisecondsSinceEpoch}'
+        : base;
+  }
+
   /// 抓 main 上的設定檔，失敗則用 APK 內建的離線版本。
-  Future<dynamic> _loadJsonConfig(String filename) async {
+  Future<dynamic> _loadJsonConfig(String filename,
+      {bool bypassCache = false}) async {
     try {
       final res = await http
-          .get(Uri.parse('$_remoteBaseUrl/$filename'))
-          .timeout(const Duration(seconds: 5));
+          .get(Uri.parse(_remoteUrl(filename, bypassCache: bypassCache)))
+          .timeout(const Duration(seconds: 8));
       if (res.statusCode == 200) return json.decode(res.body);
     } catch (_) {}
     try {
@@ -391,11 +465,11 @@ class CollectionProvider with ChangeNotifier {
     }
   }
 
-  Future<List<dynamic>> _fetchIndex() async {
+  Future<List<dynamic>> _fetchIndex({bool bypassCache = false}) async {
     try {
       final res = await http
-          .get(Uri.parse('$_remoteBaseUrl/index.json'))
-          .timeout(const Duration(seconds: 5));
+          .get(Uri.parse(_remoteUrl('index.json', bypassCache: bypassCache)))
+          .timeout(const Duration(seconds: 8));
       if (res.statusCode == 200) {
         return json.decode(res.body);
       }
@@ -406,65 +480,151 @@ class CollectionProvider with ChangeNotifier {
     return json.decode(localIndex);
   }
 
-  Future<String?> _loadSetJson(String code) async {
-    final String url = '$_remoteBaseUrl/sets/$code.json';
-
-    if (kIsWeb) {
-      try {
-        final res = await http.get(Uri.parse(url));
-        return res.statusCode == 200 ? res.body : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    // 手機版：硬碟快取與背景更新
+  /// 僅讀取本機硬碟快取或 APK 內建資源（不發網路請求）。
+  Future<String?> _loadLocalSetJson(String code, Directory directory) async {
     try {
-      final directory = await getApplicationDocumentsDirectory();
       final file = File('${directory.path}/$code.json');
-
-      String? cachedContent;
       if (await file.exists()) {
-        cachedContent = await file.readAsString();
+        return await file.readAsString();
       }
-
-      // 背景發起請求檢查更新
-      http
-          .get(Uri.parse(url))
-          .timeout(const Duration(seconds: 10))
-          .then((res) async {
-        if (res.statusCode == 200 && res.body != cachedContent) {
-          await file.writeAsString(res.body);
-          print("🔄 卡包 $code 背景更新完成");
-          _applyFreshSet(code, res.body);
-        }
-      }).catchError((_) {});
-
-      if (cachedContent != null) return cachedContent;
     } catch (e) {
       print("❌ 手機快取讀取失敗 ($code): $e");
     }
-
-    // 最後保底 (讀取內建 APK 資源)
     try {
       return await rootBundle.loadString('assets/sets/$code.json');
-    } catch (e) {
+    } catch (_) {
       return null;
     }
   }
 
-  /// 背景抓到某個卡包的新版時，直接併進記憶體中的資料庫並刷新畫面，
-  /// 不用等使用者重開兩次 App（第一次抓、第二次才載）。
-  /// 初次載入還在進行時交給主流程處理，這裡略過。
-  void _applyFreshSet(String code, String body) {
-    if (_isLoading) return;
+  /// 限流併發執行器（共用同一個 http.Client 保持連線復用，避免一次開 134 條連線逾時）。
+  Future<void> _runWithConcurrency<T>(
+    List<T> items,
+    int maxConcurrent,
+    Future<void> Function(T item, http.Client client) task,
+  ) async {
+    if (items.isEmpty) return;
+    final client = http.Client();
+    var cursor = 0;
+    try {
+      final workerCount =
+          items.length < maxConcurrent ? items.length : maxConcurrent;
+      await Future.wait(List.generate(workerCount, (_) async {
+        while (cursor < items.length) {
+          final item = items[cursor++];
+          await task(item, client);
+        }
+      }));
+    } finally {
+      client.close();
+    }
+  }
+
+  /// 依發售日「新→舊」排序，讓最新擴充包（如 M7）優先完成背景更新。
+  List<String> _sortNewestFirst(List<String> codes) {
+    final sorted = List<String>.from(codes);
+    sorted.sort((a, b) {
+      final dateA = (_database[a]?['releaseDate'] ?? '').toString();
+      final dateB = (_database[b]?['releaseDate'] ?? '').toString();
+      // 尚未載入過的新卡包排最前面
+      if (dateA.isEmpty && dateB.isNotEmpty) return -1;
+      if (dateB.isEmpty && dateA.isNotEmpty) return 1;
+      final d = dateB.compareTo(dateA);
+      return d != 0 ? d : b.compareTo(a);
+    });
+    return sorted;
+  }
+
+  /// 限流從遠端檢查並更新指定卡包，回傳 (updatedCount, failedCount)。
+  Future<(int, int)> _syncRemoteDatabase(List<String> setCodes,
+      {bool bypassCache = false}) async {
+    if (_isSyncingDatabase) return (0, 0);
+    _isSyncingDatabase = true;
+    if (!_isLoading) notifyListeners();
+    try {
+      final ordered = _sortNewestFirst(setCodes);
+      final directory = kIsWeb ? null : await getApplicationDocumentsDirectory();
+      return await _syncSetsFromRemote(
+        ordered,
+        directory: directory,
+        bypassCache: bypassCache,
+      );
+    } finally {
+      _isSyncingDatabase = false;
+      if (!_isLoading) notifyListeners();
+    }
+  }
+
+  Future<(int, int)> _syncSetsFromRemote(
+    List<String> setCodes, {
+    Directory? directory,
+    bool bypassCache = false,
+  }) async {
+    int updated = 0;
+    int failed = 0;
+
+    await _runWithConcurrency<String>(setCodes, 6, (code, client) async {
+      final url = _remoteUrl('sets/$code.json', bypassCache: bypassCache);
+      try {
+        final res = await client
+            .get(Uri.parse(url))
+            .timeout(const Duration(seconds: 20));
+        if (res.statusCode != 200 || res.body.isEmpty) {
+          failed++;
+          return;
+        }
+
+        if (directory != null) {
+          final file = File('${directory.path}/$code.json');
+          String? oldBody;
+          if (await file.exists()) {
+            oldBody = await file.readAsString();
+          } else {
+            try {
+              oldBody = await rootBundle.loadString('assets/sets/$code.json');
+            } catch (_) {}
+          }
+          if (res.body == oldBody) return;
+          if (_applyFreshSet(code, res.body)) {
+            await file.writeAsString(res.body);
+            updated++;
+            print("🔄 卡包 $code 背景更新完成");
+          }
+        } else {
+          // 網頁版：比對記憶體內是否真的有變動
+          final oldJson = _database.containsKey(code)
+              ? json.encode({code: _database[code]})
+              : null;
+          final decoded = json.decode(res.body) as Map<String, dynamic>;
+          if (decoded.isEmpty) return;
+          if (oldJson != json.encode(decoded)) {
+            _database.addAll(decoded);
+            _rebuildStandardNames();
+            updated++;
+            if (!_isLoading) notifyListeners();
+          }
+        }
+      } catch (e) {
+        failed++;
+      }
+    });
+
+    return (updated, failed);
+  }
+
+  /// 抓到某個卡包的新版時，直接併進記憶體中的資料庫；
+  /// 即使初次載入（_isLoading）尚未結束也要寫入，避免新版被略過。
+  bool _applyFreshSet(String code, String body) {
     try {
       final decoded = json.decode(body) as Map<String, dynamic>;
-      if (decoded.isEmpty) return;
+      if (decoded.isEmpty) return false;
       _database.addAll(decoded);
-      notifyListeners();
+      _rebuildStandardNames();
+      if (!_isLoading) notifyListeners();
+      return true;
     } catch (e) {
       print("❌ 背景更新併入失敗 ($code): $e");
+      return false;
     }
   }
 
