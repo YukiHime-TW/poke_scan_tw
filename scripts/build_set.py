@@ -354,7 +354,8 @@ def build(code, expansions, rarity_map, refresh=False):
                       else (rarity_map.get(str(cid)) or prev.get("rarity", "")),
             "type": raw["type"],
             # image 策略 A：現有圖已是官方 tw 網址就不動（避免 MC 這種重印包
-            # 「同卡兩組官方 id」每次重跑翻來翻去）；只換 tcgdex / 空 / "X" / 52poke
+            # 「同卡兩組官方 id」每次重跑翻來翻去）；只換 tcgdex / 空 / "X" / 52poke / sample_images。
+            # 注意：imageSample 不在 DETAIL_KEYS 內，換上繁中官圖時會自動清除。
             "image": prev.get("image", "")
                      if str(prev.get("image", "")).startswith(
                          "https://asia.pokemon-card.com/tw/card-img/tw")

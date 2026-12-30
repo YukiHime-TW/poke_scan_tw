@@ -24,6 +24,10 @@ _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # 缺圖是已知待補（見 improvement-backlog），只當 WARNING。
 _CARD_REQ = ("name", "type")
 _NO_IMG = ("", "X")  # 「還沒有圖」的標記，不算重複、不算真網址
+_SAMPLE_PREFIX = (
+    "https://raw.githubusercontent.com/YukiHime-TW/poke_scan_tw/"
+    "refs/heads/main/assets/sample_images/"
+)
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -99,6 +103,7 @@ def check_set_file(code):
 
     seen_img: dict[str, str] = {}
     no_img = 0
+    sample_img = 0
     for key, card in cards.items():
         where = f"{code} {key}"
         if not _KEY_RE.match(key):
@@ -112,6 +117,15 @@ def check_set_file(code):
         if "reg" not in card:
             err(f"{where}：缺 reg 欄位（n/a 可用空字串）")
         img = card.get("image", "")
+        is_sample_url = isinstance(img, str) and img.startswith(_SAMPLE_PREFIX)
+        is_sample_flag = card.get("imageSample") is True
+        if is_sample_url != is_sample_flag:
+            err(
+                f"{where}：imageSample 標記與網址不一致"
+                f"（imageSample={card.get('imageSample')!r}, image={img!r}）"
+            )
+        if is_sample_url:
+            sample_img += 1
         if not isinstance(img, str) or img in _NO_IMG:
             no_img += 1
         elif img in seen_img:
@@ -120,6 +134,8 @@ def check_set_file(code):
             seen_img[img] = key
     if no_img:
         warn(f"{code}：{no_img}/{len(cards)} 張尚無圖")
+    if sample_img:
+        warn(f"{code}：{sample_img}/{len(cards)} 張暫用 SAMPLE 圖")
     return {f"{code}-{k}": v for k, v in cards.items()}
 
 

@@ -43,7 +43,7 @@ RAW_PREFIX = (
 TW_OFFICIAL_PREFIX = "https://asia.pokemon-card.com/tw/card-img/tw"
 
 KEY_ORDER = [
-    "name", "rarity", "type", "image", "reg", "elem", "hp", "stage",
+    "name", "rarity", "type", "image", "imageSample", "reg", "elem", "hp", "stage",
     "evolvesFrom", "dex", "category", "abilities", "attacks", "weakness",
     "resistance", "retreat", "effect", "illustrator", "tags", "tagsReviewed",
 ]
@@ -327,6 +327,7 @@ def run_m7(force: bool = False, raw_cache_dir: Path | None = None):
         card["rarity"] = rar
         card["reg"] = reg_ovr
         card["image"] = sample_url("M7", fname)
+        card["imageSample"] = True
         # 保留既有資料中可能已審過的 tags
         if "tags" in prev:
             card["tags"] = prev["tags"]
@@ -401,6 +402,7 @@ def run_plan(plan_path: str, force: bool = False, workers: int = 12, raw_cache_d
             if cur_img.startswith(TW_OFFICIAL_PREFIX):
                 continue
             cards[card_key]["image"] = sample_url(set_code, fname)
+            cards[card_key]["imageSample"] = True
             cards[card_key] = order_card_keys(cards[card_key])
             written += 1
         save_set(set_code, obj)
